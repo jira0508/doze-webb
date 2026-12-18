@@ -820,7 +820,9 @@ function buildMobile(){
    if(s.item&&s.tag){const tp=$('#tagpop');tp.querySelector('img').src=s.tag.material.map.image.toDataURL();tp.classList.remove('out');tp.classList.add('on');}else if(s.item)info(String(s.item.label||''),'Hung by '+String(s.item.name||'Anonymous Doctor')+' · '+(ORG[s.item.organ]?ORG[s.item.organ].name:''));
    else if(S.pending)openForm(i);else info('An empty hook','Remove an organ in surgery to hang it here.');}};
  return o;}
-function refreshMobile(){const r=rounds();$('#b-arc').textContent='Archive ('+r.done.length+')';
+function placeSt(){const tt=$('#mob .tt'),st=$('#m-st');if(!tt||!st)return;const b=tt.getBoundingClientRect().bottom;if(b>0)st.style.top=Math.round(b+20)+'px';}
+addEventListener('resize',placeSt);
+function refreshMobile(){const r=rounds();requestAnimationFrame(placeSt);setTimeout(placeSt,400);$('#b-arc').textContent='Archive ('+r.done.length+')';
  const st=$('#m-st');st.textContent=DB.mode==='shared'?'Shared mobile · everyone sees the same hooks':DB.mode==='local'?'Offline mobile · only you can see this one':'Connecting to the clinic archive…';
  if(!MB)return;let sl;if(hold&&performance.now()<hold.until)sl=hold.sl;else{hold=null;sl=layout(r.cur);}MB.render(sl);
  if($('#mob').classList.contains('on')){const free=sl.filter(x=>!x).length;$('#m-hint').textContent=S.pending?'Tap an empty hook to hang the '+ORG[S.pending].name.toLowerCase():free?free+' empty hook'+(free>1?'s':'')+' left · drag to look around':'Drag to look around';}}
